@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nordeste Marmitas - Lanchonete</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER COM IMAGEM DE CAPA ===== */
+        header {
+            position: relative;
+            background-image: url("Imagens/logo.png"); /* caminho relativo e correto */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0; 
+            left: 0;
+            width: 100%; 
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4); /* camada escura leve */
+            z-index: 1;
+        }
+
+        header h1, header p {
+            position: relative;
+            z-index: 2;
+        }
+
+        header h1 {
+            font-size: 3em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.4em;
+            margin-top: 10px;
+        }
+
+        nav {
+            background-color: #333;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2em;
+            margin: 0 20px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff6347;
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            font-size: 2.2em;
+            color: #ff6347;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 1.2em;
+            color: #555;
+        }
+
+        .menu-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .menu-item {
+            width: 300px;
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: scale(1.05);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-item h3 {
+            font-size: 1.5em;
+            margin: 10px;
+            color: #333;
+        }
+
+        .menu-item p {
+            font-size: 1em;
+            margin: 0 10px 15px;
+        }
+
+        .order-form, .payment-form {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .order-form label, .payment-form label {
+            font-size: 1.2em;
+            margin: 15px 0 5px;
+            display: block;
+            color: #333;
+        }
+
+        .order-form input, .order-form select,
+        .payment-form input, .payment-form select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            transition: border-color 0.3s;
+        }
+
+        .order-form input:focus, .order-form select:focus,
+        .payment-form input:focus, .payment-form select:focus {
+            border-color: #ff6347;
+            outline: none;
+        }
+
+        .order-form button, .payment-form button {
+            background-color: #ff6347;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+        }
+
+        .order-form button:hover, .payment-form button:hover {
+            background-color: #e5533d;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        footer p {
+            font-size: 1em;
+            color: #ddd;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2em;
+            }
+            header p {
+                font-size: 1.2em;
+            }
+            h2 {
+                font-size: 1.8em;
+            }
+            p {
+                font-size: 1em;
+            }
+            nav a {
+                font-size: 1em;
+                margin: 0 10px;
+            }
+            .menu-item {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Nordeste Marmitas</h1>
+            </header>
+
+    <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#pedido">Fazer Pedido</a>
+        <a href="#pagamento">Pagamento</a>
+        <a href="#contato">Contato</a>
+    </nav>
+
+    <div id="sobre" class="section">
+        <h2>Sobre o App</h2>
+        <p>Com o app Marmita Rápida, você pode explorar nosso cardápio, fazer pedidos e pagar pelo celular de forma prática.</p>
+        <p>Nosso público? Clientes da cidade que amam marmitas deliciosas e práticas.</p>
+        <p>O visual é simples, com letras grandes e fotos apetitosas dos pratos.</p>
+        <p>Funciona perfeitamente em Android e iPhone!</p>
+    </div>
+
+    <div id="cardapio" class="section">
+        <h2>Cardápio</h2>
+        <div class="menu-container">
+            <div class="menu-item">
+                <img src="Imagens/Frango.jpeg" alt="Frango Grelhado">
+                <h3>Frango Grelhado</h3>
+                <p>Frango grelhado com arroz, feijão e salada. <br>Preço: R$ 15,00</p>
+            </div>
+            <div class="menu-item">
+                <img src="Imagens/estrogonofe.jpg" alt="Estrogonofe de Carne">
+                <h3>Estrogonofe de Carne</h3>
+                <p>Estrogonofe com batata frita e arroz branco. <br>Preço: R$ 18,00</p>
+            </div>
+            <div class="menu-item">
+                <img src="Imagens/Macarrão.jpeg" alt="Macarrão à Bolonhesa">
+                <h3>Macarrão à Bolonhesa</h3>
+                <p>Macarrão com molho bolonhesa e queijo ralado. <br>Preço: R$ 12,00</p>
+            </div>
+        <!-- </div> -->
+    </div>
+
+    <div id="pedido" class="section">
+        <h2>Fazer Pedido</h2>
+        <div class="order-form">
+            <label for="dish">Escolha seu prato:</label>
+            <select id="dish" name="dish">
+                <option value="frango">Frango Grelhado - R$ 15,00</option>
+                <option value="estrogonofe">Estrogonofe de Carne - R$ 18,00</option>
+                <option value="macarrao">Macarrão à Bolonhesa - R$ 12,00</option>
+            </select>
+
+            <label for="quantity">Quantidade:</label>
+            <input type="number" id="quantity" name="quantity" min="1" value="1">
+
+            <label for="address">Endereço de Entrega:</label>
+            <input type="text" id="address" name="address" placeholder="Digite seu endereço">
+
+            <button onclick="alert('Pedido enviado! Aguarde confirmação.')">Enviar Pedido</button>
+        </div>
+    </div>
+
+    <div id="pagamento" class="section">
+        <h2>Pagamento</h2>
+        <p>Pague de forma segura pelo celular!</p>
+
+        <div class="payment-form">
+            <label for="payment-method">Método de Pagamento:</label>
+            <select id="payment-method" name="payment-method">
+                <option value="pix">PIX</option>
+                <option value="card">Cartão de Crédito</option>
+                <option value="cash">Dinheiro na Entrega</option>
+            </select>
+
+            <label for="name">Nome:</label>
+            <input type="text" id="name" name="name" placeholder="Digite seu nome">
+
+            <label for="password">Senha (para segurança):</label>
+            <input type="password" id="password" name="password" placeholder="Digite sua senha">
+
+            <button onclick="alert('Pagamento processado com segurança!')">Pagar Agora</button>
+        </div>
+
+        <p>Seus dados estão protegidos com senhas seguras e não serão vazados.</p>
+    </div>
+
+    <div id="contato" class="section">
+        <h2>Contato</h2>
+        <p>Telefone: (81) 1234-5678</p>
+        <p>Email: contato@nordestemarmitas.com</p>
+        <p>Endereço: Rua das Delícias, 123, Cidade</p>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Marmita Rápida. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
